@@ -105,12 +105,15 @@ public final class DecimalNumberSymbolsList extends AbstractList<DecimalNumberSy
     @Override
     public DecimalNumberSymbolsList subList(final int from,
                                             final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceDecimalNumberSymbols(
-                this.list.subList(
-                    from,
-                    to
+        return (DecimalNumberSymbolsList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceDecimalNumberSymbols(
+                    this.list.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }
