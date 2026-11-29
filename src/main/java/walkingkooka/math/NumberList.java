@@ -73,12 +73,15 @@ public final class NumberList extends AbstractList<Number>
     @Override
     public NumberList subList(final int from,
                               final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceNumbers(
-                this.numbers.subList(
-                    from,
-                    to
+        return (NumberList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceNumbers(
+                    this.numbers.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }
