@@ -22,6 +22,10 @@ import java.util.Locale;
 
 public class FakeDecimalNumberContext implements DecimalNumberContext {
 
+    public FakeDecimalNumberContext() {
+        super();
+    }
+
     @Override
     public String currencySymbol() {
         throw new UnsupportedOperationException();
