@@ -18,9 +18,9 @@
 package walkingkooka.math;
 
 import java.math.MathContext;
-import java.util.Locale;
 
-public class FakeDecimalNumberContext implements DecimalNumberContext {
+public class FakeDecimalNumberContext extends FakeNumberContext
+    implements DecimalNumberContext {
 
     public FakeDecimalNumberContext() {
         super();
@@ -62,11 +62,6 @@ public class FakeDecimalNumberContext implements DecimalNumberContext {
     }
 
     @Override
-    public char negativeSign() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
     public char percentSymbol() {
         throw new UnsupportedOperationException();
     }
@@ -77,27 +72,12 @@ public class FakeDecimalNumberContext implements DecimalNumberContext {
     }
 
     @Override
-    public char positiveSign() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public char zeroDigit() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
     public DecimalNumberSymbols decimalNumberSymbols() {
         throw new UnsupportedOperationException();
     }
 
     @Override
     public int decimalNumberDigitCount() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public Locale locale() {
         throw new UnsupportedOperationException();
     }
 
