@@ -23,10 +23,10 @@ import walkingkooka.InvalidTextException;
 import walkingkooka.InvalidTextLengthException;
 import walkingkooka.ToStringBuilder;
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringList;
-import walkingkooka.collect.list.HasTsvStringList;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.StringLikeList;
-import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.predicate.Predicates;
 import walkingkooka.predicate.character.CharPredicate;
 import walkingkooka.predicate.character.CharPredicates;
@@ -48,8 +48,7 @@ import java.util.function.Predicate;
  */
 public final class DecimalNumberSymbols implements DecimalNumberSymbolsLike,
     TreePrintable,
-    HasCsvStringList,
-    HasTsvStringList,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     HasDecimalNumberSymbols,
     HasProperties,
     HasText {
@@ -995,41 +994,37 @@ public final class DecimalNumberSymbols implements DecimalNumberSymbolsLike,
         return this;
     }
 
-    // HasCsvStringList.................................................................................................
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
     @Override
-    public CsvStringList csvStringList() {
-        return CsvStringList.EMPTY.concat(
-            String.valueOf(this.negativeSign)
-        ).concat(
-            String.valueOf(this.positiveSign)
-        ).concat(
-            String.valueOf(this.zeroDigit)
-        ).concat(
-            this.currencySymbol
-        ).concat(
-            String.valueOf(this.decimalSeparator)
-        ).concat(
-            this.exponentSymbol
-        ).concat(
-            String.valueOf(this.groupSeparator)
-        ).concat(
-            this.infinitySymbol
-        ).concat(
-            String.valueOf(this.monetaryDecimalSeparator)
-        ).concat(
-            this.nanSymbol
-        ).concat(
-            String.valueOf(this.percentSymbol)
-        ).concat(
-            String.valueOf(this.permillSymbol)
-        );
-    }
+    public <T extends DelimiterStringList<T>> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+        Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
 
-    // HasTsvStringList.................................................................................................
-
-    @Override
-    public TsvStringList tsvStringList() {
-        return TsvStringList.EMPTY.setElements(this.csvStringList());
+        return (T) delimiterSeparatedValuesKind.empty()
+            .concat(
+                String.valueOf(this.negativeSign)
+            ).concat(
+                String.valueOf(this.positiveSign)
+            ).concat(
+                String.valueOf(this.zeroDigit)
+            ).concat(
+                this.currencySymbol
+            ).concat(
+                String.valueOf(this.decimalSeparator)
+            ).concat(
+                this.exponentSymbol
+            ).concat(
+                String.valueOf(this.groupSeparator)
+            ).concat(
+                this.infinitySymbol
+            ).concat(
+                String.valueOf(this.monetaryDecimalSeparator)
+            ).concat(
+                this.nanSymbol
+            ).concat(
+                String.valueOf(this.percentSymbol)
+            ).concat(
+                String.valueOf(this.permillSymbol)
+            );
     }
 }
