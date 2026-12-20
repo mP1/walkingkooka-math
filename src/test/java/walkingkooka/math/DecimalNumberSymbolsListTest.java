@@ -19,8 +19,7 @@ package walkingkooka.math;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringListTesting;
-import walkingkooka.collect.list.HasTsvStringListTesting;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.TsvStringList;
@@ -34,9 +33,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class DecimalNumberSymbolsListTest implements ImmutableListTesting<DecimalNumberSymbolsList, DecimalNumberSymbols>,
     HasDecimalNumberSymbolsTesting,
-    HasCsvStringListTesting,
-    HasMultiLineTextTesting,
-    HasTsvStringListTesting {
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<DecimalNumberSymbolsList>,
+    HasMultiLineTextTesting {
 
     // fromCsvStringList................................................................................................
 
@@ -286,9 +284,7 @@ public final class DecimalNumberSymbolsListTest implements ImmutableListTesting<
     @Test
     public void testCsvStringListWithNotEmptyListIncludesNull() {
         this.csvStringListAndCheck(
-            DecimalNumberSymbolsList.EMPTY.concat(DECIMAL_NUMBER_SYMBOLS)
-                .concat(null)
-                .concat(DIFFERENT_DECIMAL_NUMBER_SYMBOLS),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
             "\"-,+,0,$,.,e,\"\",\"\",∞,.,NaN,%,‰\"\n" +
                 "\n" +
                 "\"-,+,0,$,.,E,\"\",\"\",∞,.,NaN,%,‰\"\n"
@@ -307,6 +303,30 @@ public final class DecimalNumberSymbolsListTest implements ImmutableListTesting<
         );
     }
 
+    // PipeStringList...................................................................................................
+
+    @Test
+    public void testPipeStringListWithNotEmptyListIncludesNull() {
+        this.pipeStringListAndCheck(
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
+            "\"-|+|0|$|.|e|,|∞|.|NaN|%|‰\"\n" +
+                "\n" +
+                "\"-|+|0|$|.|E|,|∞|.|NaN|%|‰\"\n"
+        );
+    }
+
+    // SemiColonStringList..............................................................................................
+
+    @Test
+    public void testSemiColonStringListWithNotEmptyListIncludesNull() {
+        this.semiColonStringListAndCheck(
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
+            "\"-;+;0;$;.;e;,;∞;.;NaN;%;‰\"\n" +
+                "\n" +
+                "\"-;+;0;$;.;E;,;∞;.;NaN;%;‰\"\n"
+        );
+    }
+    
     // TsvStringList....................................................................................................
 
     @Test
@@ -330,9 +350,7 @@ public final class DecimalNumberSymbolsListTest implements ImmutableListTesting<
     @Test
     public void testTsvStringListWithNotEmptyListIncludesNull() {
         this.tsvStringListAndCheck(
-            DecimalNumberSymbolsList.EMPTY.concat(DECIMAL_NUMBER_SYMBOLS)
-                .concat(null)
-                .concat(DIFFERENT_DECIMAL_NUMBER_SYMBOLS),
+            this.createHasCsvStringListPipeStringListSemiColonStringListTsvStringList(),
             "\"-\t+\t0\t$\t.\te\t,\t∞\t.\tNaN\t%\t‰\"\n" +
                 "\n" +
                 "\"-\t+\t0\t$\t.\tE\t,\t∞\t.\tNaN\t%\t‰\"\n"
@@ -349,6 +367,33 @@ public final class DecimalNumberSymbolsListTest implements ImmutableListTesting<
             "-\t+\t0\t$\t.\te\t,\t∞\t.\tNaN\t%\t‰\n" +
                 "-\t+\t0\t$\t.\tE\t,\t∞\t.\tNaN\t%\t‰\n"
         );
+    }
+
+    @Override
+    public void testCsvStringListAndTsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testPipeStringListAndTsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testSemiColonStringListAndTsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testTsvStringListAndCsvStringListRoundtrip() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public DecimalNumberSymbolsList createHasCsvStringListPipeStringListSemiColonStringListTsvStringList() {
+        return DecimalNumberSymbolsList.EMPTY.concat(DECIMAL_NUMBER_SYMBOLS)
+            .concat(null)
+            .concat(DIFFERENT_DECIMAL_NUMBER_SYMBOLS);
     }
 
     // class............................................................................................................

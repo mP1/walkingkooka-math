@@ -18,8 +18,9 @@
 package walkingkooka.math;
 
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringList;
-import walkingkooka.collect.list.HasTsvStringList;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
@@ -38,8 +39,7 @@ import java.util.stream.Collectors;
  */
 public final class DecimalNumberSymbolsList extends AbstractList<DecimalNumberSymbols>
     implements ImmutableListDefaults<DecimalNumberSymbolsList, DecimalNumberSymbols>,
-    HasCsvStringList,
-    HasTsvStringList {
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList {
 
     public static DecimalNumberSymbolsList fromCsvStringList(final CsvStringList csvStringList) {
         Objects.requireNonNull(csvStringList, "csvStringList");
@@ -155,5 +155,24 @@ public final class DecimalNumberSymbolsList extends AbstractList<DecimalNumberSy
                     .text() :
                 ""
         ).setAllLineBreaks();
+    }
+
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
+
+    @Override
+    public <T extends DelimiterStringList<T>> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+        Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
+
+        final T list = (T) delimiterSeparatedValuesKind.empty()
+            .setElements(
+                this.stream()
+                    .map(
+                        (final DecimalNumberSymbols symbols) -> null == symbols ?
+                            "" :
+                            symbols.toDelimiterStringList(delimiterSeparatedValuesKind)
+                                .text()
+                    ).collect(Collectors.toList())
+            );
+        return list.setAllLineBreaks();
     }
 }
