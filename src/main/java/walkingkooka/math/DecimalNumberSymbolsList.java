@@ -131,32 +131,6 @@ public final class DecimalNumberSymbolsList extends AbstractList<DecimalNumberSy
 
     private final List<DecimalNumberSymbols> list;
 
-    // HasCsvStringList.................................................................................................
-
-    @Override
-    public CsvStringList csvStringList() {
-        return CsvStringList.makeCsvStringList(
-            this,
-            (final DecimalNumberSymbols decimalNumberSymbols) -> null != decimalNumberSymbols ?
-                decimalNumberSymbols.csvStringList()
-                    .text() :
-                ""
-        ).setAllLineBreaks();
-    }
-
-    // HasTsvStringList.................................................................................................
-
-    @Override
-    public TsvStringList tsvStringList() {
-        return TsvStringList.makeTsvStringList(
-            this,
-            (final DecimalNumberSymbols decimalNumberSymbols) -> null != decimalNumberSymbols ?
-                decimalNumberSymbols.tsvStringList()
-                    .text() :
-                ""
-        ).setAllLineBreaks();
-    }
-
     // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
     @Override
