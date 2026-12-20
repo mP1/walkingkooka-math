@@ -19,10 +19,10 @@ package walkingkooka.math;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.CsvStringList;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
-import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.text.HasMultiLineTextTesting;
 
 import java.text.DecimalFormatSymbols;
@@ -36,101 +36,88 @@ public final class DecimalNumberSymbolsListTest implements ImmutableListTesting<
     HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<DecimalNumberSymbolsList>,
     HasMultiLineTextTesting {
 
-    // fromCsvStringList................................................................................................
+    // fromDelimiterStringList..........................................................................................
 
     @Test
-    public void testFromCsvStringListWithNullFails() {
+    public void testFromDelimiterStringListWithNullFails() {
         assertThrows(
             NullPointerException.class,
-            () -> DecimalNumberSymbolsList.fromCsvStringList(null)
+            () -> DecimalNumberSymbolsList.fromDelimiterStringList(null)
         );
     }
 
     @Test
-    public void testFromCsvStringListWithEmpty() {
-        this.fromCsvStringListAndCheck(
+    public void testFromDelimiterStringListWithEmpty() {
+        this.fromDelimiterStringListAndCheck(
             CsvStringList.EMPTY,
             DecimalNumberSymbolsList.EMPTY
         );
     }
 
     @Test
-    public void testFromCsvStringListWithNotEmpty() {
+    public void testFromDelimiterStringListWithNotEmpty() {
         final DecimalNumberSymbolsList list = DecimalNumberSymbolsList.EMPTY.concat(DECIMAL_NUMBER_SYMBOLS)
             .concat(DIFFERENT_DECIMAL_NUMBER_SYMBOLS);
 
-        this.fromCsvStringListAndCheck(
+        this.fromDelimiterStringListAndCheck(
             list.csvStringList(),
             list
         );
     }
 
     @Test
-    public void testFromCsvStringListWithNotEmptyListIncludesNull() {
+    public void testFromDelimiterStringListWithCsvStringListIncludesNull() {
         final DecimalNumberSymbolsList list = DecimalNumberSymbolsList.EMPTY.concat(DECIMAL_NUMBER_SYMBOLS)
             .concat(null)
             .concat(DIFFERENT_DECIMAL_NUMBER_SYMBOLS);
 
-        this.fromCsvStringListAndCheck(
+        this.fromDelimiterStringListAndCheck(
             list.csvStringList(),
             list
         );
     }
 
-    private void fromCsvStringListAndCheck(final CsvStringList csvStringList,
-                                           final DecimalNumberSymbolsList expected) {
-        this.checkEquals(
-            expected,
-            DecimalNumberSymbolsList.fromCsvStringList(csvStringList)
-        );
-    }
-
-    // fromTsvStringList................................................................................................
-
     @Test
-    public void testFromTsvStringListWithNullFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> DecimalNumberSymbolsList.fromTsvStringList(null)
-        );
-    }
-
-    @Test
-    public void testFromTsvStringListWithEmpty() {
-        this.fromTsvStringListAndCheck(
-            TsvStringList.EMPTY,
-            DecimalNumberSymbolsList.EMPTY
-        );
-    }
-
-    @Test
-    public void testFromTsvStringListWithNotEmpty() {
-        final DecimalNumberSymbolsList list = DecimalNumberSymbolsList.EMPTY.concat(DECIMAL_NUMBER_SYMBOLS)
-            .concat(DIFFERENT_DECIMAL_NUMBER_SYMBOLS);
-
-        this.fromTsvStringListAndCheck(
-            list.tsvStringList(),
-            list
-        );
-    }
-
-    @Test
-    public void testFromTsvStringListWithNotEmptyListIncludesNull() {
+    public void testFromDelimiterStringListWithPipeStringListIncludesNull() {
         final DecimalNumberSymbolsList list = DecimalNumberSymbolsList.EMPTY.concat(DECIMAL_NUMBER_SYMBOLS)
             .concat(null)
             .concat(DIFFERENT_DECIMAL_NUMBER_SYMBOLS);
 
-        this.fromTsvStringListAndCheck(
+        this.fromDelimiterStringListAndCheck(
+            list.pipeStringList(),
+            list
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithSemiColonStringListIncludesNull() {
+        final DecimalNumberSymbolsList list = DecimalNumberSymbolsList.EMPTY.concat(DECIMAL_NUMBER_SYMBOLS)
+            .concat(null)
+            .concat(DIFFERENT_DECIMAL_NUMBER_SYMBOLS);
+
+        this.fromDelimiterStringListAndCheck(
+            list.semiColonStringList(),
+            list
+        );
+    }
+
+    @Test
+    public void testFromDelimiterStringListWithTsvStringListIncludesNull() {
+        final DecimalNumberSymbolsList list = DecimalNumberSymbolsList.EMPTY.concat(DECIMAL_NUMBER_SYMBOLS)
+            .concat(null)
+            .concat(DIFFERENT_DECIMAL_NUMBER_SYMBOLS);
+
+        this.fromDelimiterStringListAndCheck(
             list.tsvStringList(),
             list
         );
     }
 
-    private void fromTsvStringListAndCheck(final TsvStringList tsvStringList,
-                                           final DecimalNumberSymbolsList expected) {
+    private void fromDelimiterStringListAndCheck(final DelimiterStringList<?> delimiterStringList,
+                                                 final DecimalNumberSymbolsList expected) {
         this.checkEquals(
             expected,
-            DecimalNumberSymbolsList.fromTsvStringList(tsvStringList)
+            DecimalNumberSymbolsList.fromDelimiterStringList(delimiterStringList)
         );
     }
 

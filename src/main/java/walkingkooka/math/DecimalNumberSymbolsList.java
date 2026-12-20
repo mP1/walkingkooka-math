@@ -17,21 +17,17 @@
 
 package walkingkooka.math;
 
-import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
 import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
-import walkingkooka.collect.list.StringLikeList;
-import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.text.CharSequences;
 
 import java.util.AbstractList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
@@ -41,33 +37,18 @@ public final class DecimalNumberSymbolsList extends AbstractList<DecimalNumberSy
     implements ImmutableListDefaults<DecimalNumberSymbolsList, DecimalNumberSymbols>,
     HasCsvStringListPipeStringListSemiColonStringListTsvStringList {
 
-    public static DecimalNumberSymbolsList fromCsvStringList(final CsvStringList csvStringList) {
-        Objects.requireNonNull(csvStringList, "csvStringList");
+    public static DecimalNumberSymbolsList fromDelimiterStringList(final DelimiterStringList<?> delimiterStringList) {
+        Objects.requireNonNull(delimiterStringList, "delimiterStringList");
 
-        return fromStringLikeList(
-            csvStringList,
-            CsvStringList::parse
-        );
-    }
+        final DelimiterSeparatedValuesKind<?> kind = delimiterStringList.delimiterSeparatedValuesKind();
 
-    public static DecimalNumberSymbolsList fromTsvStringList(final TsvStringList tsvStringList) {
-        Objects.requireNonNull(tsvStringList, "tsvStringList");
-
-        return fromStringLikeList(
-            tsvStringList,
-            TsvStringList::parse
-        );
-    }
-
-    private static DecimalNumberSymbolsList fromStringLikeList(final StringLikeList stringLikeList,
-                                                               final Function<String, StringLikeList> parser) {
         return EMPTY.setElements(
-            stringLikeList.stream()
+            delimiterStringList.stream()
                 .map(
                     (final String string) -> CharSequences.isNullOrEmpty(string) ?
                         null :
                         DecimalNumberSymbols.fromStringsLikeList(
-                            parser.apply(string)
+                            kind.parse(string)
                         )
                 ).collect(Collectors.toList())
         );
