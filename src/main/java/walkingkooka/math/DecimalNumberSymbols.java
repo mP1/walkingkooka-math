@@ -20,6 +20,7 @@ package walkingkooka.math;
 import walkingkooka.EmptyTextException;
 import walkingkooka.InvalidCharacterException;
 import walkingkooka.InvalidTextException;
+import walkingkooka.InvalidTextLengthException;
 import walkingkooka.ToStringBuilder;
 import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.HasCsvStringList;
@@ -86,31 +87,36 @@ public final class DecimalNumberSymbols implements DecimalNumberSymbolsLike,
         }
 
         return with(
-            stringToChar(NEGATIVE_SIGN_LABEL, strings.get(0)),
-            stringToChar(POSITIVE_SIGN_LABEL, strings.get(1)),
-            stringToChar(ZERO_DIGIT_LABEL, strings.get(2)),
+            getCharacter(NEGATIVE_SIGN_LABEL, strings, 0),
+            getCharacter(POSITIVE_SIGN_LABEL, strings, 1),
+            getCharacter(ZERO_DIGIT_LABEL, strings, 2),
             strings.get(3), // currencySymbol
-            stringToChar(DECIMAL_SEPARATOR_LABEL, strings.get(4)),
+            getCharacter(DECIMAL_SEPARATOR_LABEL, strings, 4),
             strings.get(5), // exponentSymbol
-            stringToChar(GROUP_SEPARATOR_LABEL, strings.get(6)),
+            getCharacter(GROUP_SEPARATOR_LABEL, strings, 6),
             strings.get(7), // infinitySymbol
-            stringToChar(MONETARY_DECIMAL_SEPARATOR_LABEL, strings.get(8)),
+            getCharacter(MONETARY_DECIMAL_SEPARATOR_LABEL, strings, 8),
             strings.get(9), // nanSymbol
-            stringToChar(PERCENT_SYMBOL_LABEL, strings.get(10)),
-            stringToChar(PERMILL_SYMBOL_LABEL, strings.get(11))
+            getCharacter(PERCENT_SYMBOL_LABEL, strings, 10),
+            getCharacter(PERMILL_SYMBOL_LABEL, strings, 11)
         );
     }
 
-    private static char stringToChar(final String label,
-                                     final String string) {
-        final int length = string.length();
-        switch (length) {
-            case 0:
-                throw new EmptyTextException(label);
-            case 1:
-                return string.charAt(0);
-            default:
-                throw new IllegalArgumentException("Invalid " + label + " expected 1 character but got " + length);
+    private static char getCharacter(final String label,
+                                     final StringLikeList list,
+                                     final int index) {
+        try {
+            return list.getCharacter(index);
+        } catch (final EmptyTextException rethrow) {
+            rethrow.setLabel(
+                Optional.of(label)
+            );
+            throw rethrow;
+        } catch (final InvalidTextLengthException rethrow) {
+            rethrow.setLabel(
+                Optional.of(label)
+            );
+            throw rethrow;
         }
     }
 
