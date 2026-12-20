@@ -23,8 +23,7 @@ import walkingkooka.InvalidCharacterException;
 import walkingkooka.InvalidTextException;
 import walkingkooka.ToStringTesting;
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringListTesting;
-import walkingkooka.collect.list.HasTsvStringListTesting;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.StringLikeList;
 import walkingkooka.props.HasPropertiesTesting;
 import walkingkooka.props.Properties;
@@ -46,8 +45,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class DecimalNumberSymbolsTest implements HashCodeEqualsDefinedTesting2<DecimalNumberSymbols>,
     HasDecimalNumberSymbolsTesting,
-    HasCsvStringListTesting,
-    HasTsvStringListTesting,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<DecimalNumberSymbols>,
     HasPropertiesTesting,
     HasTextTesting,
     ParseStringTesting<DecimalNumberSymbols>,
@@ -2680,6 +2678,26 @@ public final class DecimalNumberSymbolsTest implements HashCodeEqualsDefinedTest
         );
     }
 
+    // HasPipeStringList................................................................................................
+
+    @Test
+    public void testPipeStringList() {
+        this.pipeStringListAndCheck(
+            this.createObject(),
+            "-|+|0|AUD|.|E|,|INFINITY|*|NAN|%|^"
+        );
+    }
+
+    // HasSemiColonStringList...........................................................................................
+
+    @Test
+    public void testSemiColonStringList() {
+        this.semiColonStringListAndCheck(
+            this.createObject(),
+            "-;+;0;AUD;.;E;,;INFINITY;*;NAN;%;^"
+        );
+    }
+
     // HasTsvStringList.................................................................................................
 
     @Test
@@ -2688,6 +2706,13 @@ public final class DecimalNumberSymbolsTest implements HashCodeEqualsDefinedTest
             this.createObject(),
             "-\t+\t0\tAUD\t.\tE\t,\tINFINITY\t*\tNAN\t%\t^"
         );
+    }
+
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
+
+    @Override
+    public DecimalNumberSymbols createHasCsvStringListPipeStringListSemiColonStringListTsvStringList() {
+        return this.createObject();
     }
 
     // class............................................................................................................
