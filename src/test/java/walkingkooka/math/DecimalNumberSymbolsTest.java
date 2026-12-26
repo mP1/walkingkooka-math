@@ -2464,7 +2464,7 @@ public final class DecimalNumberSymbolsTest implements HashCodeEqualsDefinedTest
                 IllegalArgumentException.class,
                 () -> DecimalNumberSymbols.parse("-,+,0")
             ),
-            "Expected 12 tokens but got 3"
+            "Invalid token count 3 != 12"
         );
     }
 

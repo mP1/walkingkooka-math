@@ -82,7 +82,7 @@ public final class DecimalNumberSymbols implements DecimalNumberSymbolsLike,
 
         final int tokenCount = strings.size();
         if (12 != tokenCount) {
-            throw new IllegalArgumentException("Expected 12 tokens but got " + tokenCount);
+            throw new IllegalArgumentException("Invalid token count " + tokenCount + " != 12");
         }
 
         return with(
