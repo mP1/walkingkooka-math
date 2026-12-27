@@ -18,13 +18,16 @@
 package walkingkooka.math;
 
 import walkingkooka.NeverError;
+import walkingkooka.collect.list.Lists;
 import walkingkooka.reflect.PublicStaticHelper;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.RoundingMode;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 public final class Maths implements PublicStaticHelper {
 
@@ -40,15 +43,31 @@ public final class Maths implements PublicStaticHelper {
      * These are the same types supported by {@link NumberVisitor} and its visit methods.
      */
     public static boolean isNumberClass(final Class<?> type) {
-        return type == BigDecimal.class ||
-            type == BigInteger.class ||
-            type == Byte.class ||
-            type == Double.class ||
-            type == Float.class ||
-            type == Integer.class ||
-            type == Long.class ||
-            type == Short.class;
+        return NUMBER_CLASSES.contains(type);
     }
+
+    /**
+     * Returns the simple names of the types accepted by {@link #isNumberClass(Class)} in alphabetical order,
+     * joined with the given separator.
+     */
+    public static String numberClassNames(final String separator) {
+        Objects.requireNonNull(separator, "separator");
+
+        return NUMBER_CLASSES.stream()
+            .map(Class::getSimpleName)
+            .collect(Collectors.joining(separator));
+    }
+
+    private final static List<Class<? extends Number>> NUMBER_CLASSES = Lists.of(
+        BigDecimal.class,
+        BigInteger.class,
+        Byte.class,
+        Double.class,
+        Float.class,
+        Integer.class,
+        Long.class,
+        Short.class
+    );
 
     /**
      * Rounds the given double using the provided {@link RoundingMode}. Note NAN or INIFINITE values are returned as is.

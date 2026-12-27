@@ -121,6 +121,32 @@ public final class MathsTest implements ClassTesting2<Maths>,
         this.checkEquals(expected, Maths.isNumberClass(type));
     }
 
+    // numberClassNames.................................................................................................
+
+    @Test
+    public void testNumberClassNamesWithNullSeparatorFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> Maths.numberClassNames(null)
+        );
+    }
+
+    @Test
+    public void testNumberClassNamesWithSeparator() {
+        this.checkEquals(
+            "BigDecimal, BigInteger, Byte, Double, Float, Integer, Long, Short",
+            Maths.numberClassNames(", ")
+        );
+    }
+
+    @Test
+    public void testNumberClassNamesWithEmptySeparator() {
+        this.checkEquals(
+            "BigDecimalBigIntegerByteDoubleFloatIntegerLongShort",
+            Maths.numberClassNames("")
+        );
+    }
+
     // round............................................................................................................
 
     @Test
